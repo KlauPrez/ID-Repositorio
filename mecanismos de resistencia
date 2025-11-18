@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estructura Bacteriana y Resistencia Antimicrobiana</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+            color: #2F4F4F;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+            background: #f8f9fa;
+            border-bottom: 3px solid #5F9EA0;
+        }
+
+        .header h1 {
+            font-size: 2.2em;
+            font-weight: 700;
+            color: #2F4F4F;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1em;
+            color: #5F9EA0;
+            font-weight: 300;
+        }
+
+        .main-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            margin-bottom: 20px;
+        }
+
+        .instruction-box {
+            background: #f8f9fa;
+            border-left: 4px solid #5F9EA0;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .instruction-box h3 {
+            color: #2F4F4F;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .instruction-box p {
+            color: #2F4F4F;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .bacteria-container {
+            position: relative;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 50px 0;
+        }
+
+        .bacteria-diagram {
+            position: relative;
+            width: 100%;
+            height: 500px;
+        }
+
+        /* Bacteria bacilo - forma cilíndrica alargada */
+        .bacterial-cell {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 200px;
+            background: linear-gradient(180deg, #E8F4F8 0%, #B8D8E0 100%);
+            border-radius: 100px;
+            border: 3px solid #5F9EA0;
+            box-shadow: inset 0 -20px 40px rgba(95, 158, 160, 0.2);
+        }
+
+        /* Cápsula */
+        .capsule {
+            position: absolute;
+            top: -12px;
+            left: -12px;
+            right: -12px;
+            bottom: -12px;
+            border: 4px dashed #CD5C5C;
+            border-radius: 110px;
+            opacity: 0.5;
+        }
+
+        /* Pared celular */
+        .cell-wall {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border: 4px solid #D2691E;
+            border-radius: 100px;
+        }
+
+        /* Membrana citoplasmática */
+        .cytoplasmic-membrane {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            bottom: 8px;
+            border: 3px solid #6495ED;
+            border-radius: 95px;
+        }
+
+        /* Ribosomas */
+        .ribosome {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: #5F9EA0;
+            border-radius: 50%;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .ribosome:nth-child(1) { top: 25%; left: 20%; animation-delay: 0s; }
+        .ribosome:nth-child(2) { top: 45%; left: 30%; animation-delay: 0.5s; }
+        .ribosome:nth-child(3) { top: 60%; left: 45%; animation-delay: 1s; }
+        .ribosome:nth-child(4) { top: 35%; left: 60%; animation-delay: 1.5s; }
+        .ribosome:nth-child(5) { top: 55%; left: 70%; animation-delay: 2s; }
+        .ribosome:nth-child(6) { top: 70%; left: 55%; animation-delay: 2.5s; }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* DNA */
+        .dna {
+            position: absolute;
+            top: 30%;
+            left: 38%;
+            width: 80px;
+            height: 80px;
+            border: 2px solid #CD5C5C;
+            border-radius: 50%;
+            background: radial-gradient(circle, #f8e8e8 0%, #CD5C5C30 100%);
+        }
+
+        /* Plásmido */
+        .plasmid {
+            position: absolute;
+            top: 20%;
+            right: 28%;
+            width: 30px;
+            height: 30px;
+            border: 2px solid #D2691E;
+            border-radius: 50%;
+            background: #f8e8e8;
+        }
+
+        /* Bombas de eflujo */
+        .efflux-pump {
+            position: absolute;
+            width: 20px;
+            height: 35px;
+            background: linear-gradient(180deg, #2F4F4F 0%, #5F9EA0 100%);
+            border-radius: 4px;
+        }
+
+        .efflux-pump:nth-child(1) { top: 15%; right: 18%; }
+        .efflux-pump:nth-child(2) { bottom: 20%; left: 22%; }
+
+        /* Porinas */
+        .porin {
+            position: absolute;
+            width: 10px;
+            height: 30px;
+            background: #008B8B;
+            border-radius: 8px;
+            opacity: 0.8;
+        }
+
+        .porin:nth-child(1) { top: 12%; left: 48%; }
+        .porin:nth-child(2) { top: 35%; right: 15%; }
+        .porin:nth-child(3) { bottom: 18%; left: 35%; }
+
+        /* Hotspots interactivos */
+        .hotspot {
+            position: absolute;
+            width: 36px;
+            height: 36px;
+            background: #5F9EA0;
+            border: 3px solid white;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            z-index: 10;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .hotspot:hover {
+            transform: scale(1.2);
+            background: #008B8B;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+        }
+
+        .hotspot-label {
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2F4F4F;
+            color: white;
+            padding: 6px 12px;
+            border-radius: 4px;
+            white-space: nowrap;
+            font-size: 0.85em;
+            font-weight: 400;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .hotspot:hover .hotspot-label {
+            opacity: 1;
+        }
+
+        /* Panel de información */
+        .info-panel {
+            position: fixed;
+            top: 0;
+            right: -650px;
+            width: 650px;
+            height: 100vh;
+            background: white;
+            box-shadow: -4px 0 20px rgba(0,0,0,0.1);
+            padding: 40px;
+            transition: right 0.4s ease;
+            overflow-y: auto;
+            z-index: 1000;
+            border-left: 3px solid #5F9EA0;
+        }
+
+        .info-panel.active {
+            right: 0;
+        }
+
+        .info-panel h2 {
+            color: #2F4F4F;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            font-weight: 700;
+            border-bottom: 3px solid #5F9EA0;
+            padding-bottom: 10px;
+        }
+
+        .info-panel h3 {
+            color: #008B8B;
+            margin-top: 25px;
+            margin-bottom: 12px;
+            font-size: 1.2em;
+            font-weight: 700;
+        }
+
+        .info-panel h4 {
+            color: #2F4F4F;
+            margin-top: 15px;
+            margin-bottom: 10px;
+            font-size: 1.05em;
+            font-weight: 700;
+        }
+
+        .info-panel h5 {
+            color: #5F9EA0;
+            margin-top: 12px;
+            margin-bottom: 8px;
+            font-size: 0.95em;
+            font-weight: 700;
+        }
+
+        .info-panel p, .info-panel li {
+            line-height: 1.7;
+            color: #2F4F4F;
+            font-weight: 300;
+            margin-bottom: 8px;
+        }
+
+        .info-panel ul {
+            margin-left: 20px;
+        }
+
+        .close-panel {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #CD5C5C;
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 300;
+            transition: background 0.3s;
+        }
+
+        .close-panel:hover {
+            background: #2F4F4F;
+        }
+
+        .mechanism-card {
+            background: #f8f9fa;
+            border-left: 4px solid #5F9EA0;
+            padding: 18px;
+            margin: 15px 0;
+        }
+
+        .antibiotic-list {
+            background: #f0f8f8;
+            padding: 18px;
+            border-radius: 4px;
+            margin-top: 15px;
+            border: 1px solid #5F9EA0;
+        }
+
+        .antibiotic-list ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .antibiotic-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #d0e8e8;
+        }
+
+        .antibiotic-list li:last-child {
+            border-bottom: none;
+        }
+
+        .antibiotic-list li:before {
+            content: "• ";
+            color: #5F9EA0;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .example-box {
+            background: #fff8f0;
+            padding: 18px;
+            border-radius: 4px;
+            margin: 15px 0;
+            border-left: 4px solid #D2691E;
+        }
+
+        .example-box strong {
+            color: #D2691E;
+        }
+
+        .legend {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 4px;
+            margin-top: 40px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .legend h3 {
+            color: #2F4F4F;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 12px 0;
+            padding: 12px;
+            background: white;
+            border-radius: 4px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .legend-color {
+            width: 28px;
+            height: 28px;
+            border-radius: 4px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .legend-item strong {
+            color: #2F4F4F;
+            font-weight: 700;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.95em;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .comparison-table th {
+            background: #5F9EA0;
+            color: white;
+            font-weight: 700;
+        }
+
+        .comparison-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        @media (max-width: 768px) {
+            .info-panel {
+                width: 100%;
+                right: -100%;
+            }
+            
+            .bacteria-diagram {
+                height: 350px;
+            }
+            
+            .bacterial-cell {
+                width: 400px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Estructura Bacteriana y Mecanismos de Resistencia</h1>
+            <p>Módulo Educativo de Uso Racional de Antimicrobianos</p>
+        </div>
+
+        <div class="main-card">
+            <div class="instruction-box">
+                <h3>Instrucciones</h3>
+                <p>Explore los diferentes componentes estructurales de la bacteria y sus mecanismos de resistencia. Haga clic en los puntos interactivos para obtener información detallada sobre cada estructura.</p>
+            </div>
+
+            <div class="bacteria-container">
+                <div class="bacteria-diagram">
+                    <!-- Bacteria bacilo completa -->
+                    <div class="bacterial-cell">
+                        <div class="capsule"></div>
+                        <div class="cell-wall"></div>
+                        <div class="cytoplasmic-membrane"></div>
+                        
+                        <!-- Estructuras internas -->
+                        <div class="dna"></div>
+                        <div class="plasmid"></div>
+                        
+                        <div class="ribosome"></div>
+                        <div class="ribosome"></div>
+                        <div class="ribosome"></div>
+                        <div class="ribosome"></div>
+                        <div class="ribosome"></div>
+                        <div class="ribosome"></div>
+                        
+                        <div class="efflux-pump"></div>
+                        <div class="efflux-pump"></div>
+                        
+                        <div class="porin"></div>
+                        <div class="porin"></div>
+                        <div class="porin"></div>
+                    </div>
+
+                    <!-- Hotspots interactivos -->
+                    <div class="hotspot" style="top: 8%; left: 50%;" onclick="showInfo('capsule')">
+                        <span class="hotspot-label">Cápsula</span>
+                    </div>
+                    
+                    <div class="hotspot" style="top: 22%; left: 18%;" onclick="showInfo('wall')">
+                        <span class="hotspot-label">Pared Celular</span>
+                    </div>
+                    
+                    <div class="hotspot" style="top: 22%; right: 12%;" onclick="showInfo('membrane')">
+                        <span class="hotspot-label">Membrana</span>
+                    </div>
+                    
+                    <div class="hotspot" style="top: 42%; left: 42%;" onclick="showInfo('dna')">
+                        <span class="hotspot-label">DNA/Plásmidos</span>
+                    </div>
+                    
+                    <div class="hotspot" style="top: 48%; left: 58%;" onclick="showInfo('ribosome')">
+                        <span class="hotspot-label">Ribosomas</span>
+                    </div>
+                    
+                    <div class="hotspot" style="bottom: 22%; left: 22%;" onclick="showInfo('efflux')">
+                        <span class="hotspot-label">Bombas Eflujo</span>
+                    </div>
+                    
+                    <div class="hotspot" style="top: 32%; right: 12%;" onclick="showInfo('porin')">
+                        <span class="hotspot-label">Porinas</span>
+                    </div>
+
+                    <div class="hotspot" style="bottom: 12%; left: 50%;" onclick="showInfo('enzymes')">
+                        <span class="hotspot-label">Enzimas</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="legend">
+                <h3>Leyenda de Estructuras</h3>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #CD5C5C; border: 3px dashed #CD5C5C;"></div>
+                    <div>
+                        <strong>Cápsula</strong> - Estructura externa opcional
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #D2691E;"></div>
+                    <div>
+                        <strong>Pared Celular</strong> - Peptidoglicano (blanco de betalactámicos)
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #6495ED;"></div>
+                    <div>
+                        <strong>Membrana Citoplasmática</strong> - Bicapa lipídica
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #5F9EA0;"></div>
+                    <div>
+                        <strong>Ribosomas</strong> - Síntesis proteica (blanco de múltiples antibióticos)
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #CD5C5C;"></div>
+                    <div>
+                        <strong>DNA Cromosómico</strong> - Material genético principal
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #D2691E;"></div>
+                    <div>
+                        <strong>Plásmidos</strong> - DNA extracromosómico (genes de resistencia)
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #2F4F4F;"></div>
+                    <div>
+                        <strong>Bombas de Eflujo</strong> - Expulsión activa de antibióticos
+                    </div>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color" style="background: #008B8B;"></div>
+                    <div>
+                        <strong>Porinas</strong> - Canales de entrada (solo Gram negativos)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel de información lateral -->
+    <div class="info-panel" id="infoPanel">
+        <button class="close-panel" onclick="closePanel()">✕</button>
+        <div id="infoContent"></div>
+    </div>
+
+    <script>
+        const structureInfo = {
+            capsule: {
+                title: "CÁPSULA BACTERIANA",
+                content: `
+                    <h3>Ubicación y Estructura</h3>
+                    <p>Capa externa opcional de polisacáridos o polipéptidos que rodea la pared celular.</p>
+                    
+                    <div class="example-box">
+                        <strong>Ejemplos de bacterias capsuladas:</strong>
+                        <ul>
+                            <li>Streptococcus pneumoniae</li>
+                            <li>Klebsiella pneumoniae</li>
+                            <li>Haemophilus influenzae tipo b</li>
+                        </ul>
+                    </div>
+
+                    <h3>Mecanismos de Resistencia</h3>
+                    
+                    <div class="mechanism-card">
+                        <h4>1. Evasión del Sistema Inmune</h4>
+                        <p>La cápsula impide la fagocitosis y la acción del complemento, permitiendo que la bacteria sobreviva incluso con antibióticos que requieren cooperación inmune.</p>
+                    </div>
+
+                    <div class="mechanism-card">
+                        <h4>2. Barrera de Penetración</h4>
+                        <p>Dificulta la penetración de algunos antibióticos, especialmente hidrofóbicos.</p>
+                    </div>
+
+                    <div class="mechanism-card">
+                        <h4>3. Formación de Biofilm</h4>
+                        <p>Facilita la adhesión y formación de biofilms donde los antibióticos tienen dificultad para penetrar.</p>
+                    </div>
+
+                    <div class="antibiotic-list">
+                        <h4>Antibióticos Afectados:</h4>
+                        <ul>
+                            <li>Aminoglucósidos (penetración reducida en biofilm)</li>
+                            <li>Betalactámicos (eficacia reducida sin fagocitosis)</li>
+                            <li>Vancomicina (penetración lenta en biofilm)</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-box">
+                        <strong>Relevancia Clínica:</strong>
+                        <p>Las infecciones por bacterias capsuladas (ej. neumonía por K. pneumoniae) pueden requerir drenaje de abscesos o remoción de catéteres infectados, ya que solo antibióticos no siempre es suficiente.</p>
+                    </div>
+                `
+            },
+            
+            wall: {
+                title: "PARED CELULAR",
+                content: `
+                    <h3>Estructura</h3>
+                    <p>Peptidoglicano (mureína) formado por cadenas de NAG-NAM entrecruzadas por puentes peptídicos.</p>
+                    
+                    <div class="example-box">
+                        <strong>Diferencias Gram:</strong>
+                        <ul>
+                            <li><strong>Gram (+):</strong> Pared gruesa (20-80 nm), múltiples capas de peptidoglicano</li>
+                            <li><strong>Gram (-):</strong> Pared delgada (2-3 nm), membrana externa adicional con LPS</li>
+                        </ul>
+                    </div>
+
+                    <h3>Blanco de Betalactámicos</h3>
+                    <p>Los antibióticos betalactámicos (penicilinas, cefalosporinas, carbapenems) inhiben las <strong>PBPs (Penicillin Binding Proteins)</strong> que realizan la transpeptidación.</p>
+
+                    <h3>Mecanismos de Resistencia</h3>
+                    
+                    <div class="mechanism-card">
+                        <h4>1. Producción de Betalactamasas</h4>
+                        <p><strong>Mecanismo:</strong> Enzimas que hidrolizan el anillo betalactámico.</p>
+                        <p><strong>Tipos principales:</strong></p>
+                        <ul>
+                            <li><strong>Penicilinasas:</strong> Hidrolizan penicilinas (ej. S. aureus)</li>
+                            <li><strong>BLEEs:</strong> Hidrolizan penicilinas + cefalosporinas 3G/4G</li>
+                            <li><strong>AmpC:</strong> Hidrolizan penicilinas + cefalosporinas (excepto cefepime)</li>
+                            <li><strong>Carbapenemasas:</strong> Hidrolizan carbapenems (KPC, NDM, OXA-48)</li>
+                        </ul>
+                    </div>
+
+                    <div class="mechanism-card">
+                        <h4>2. Alteración de PBPs</h4>
+                        <p><strong>Mecanismo:</strong> Mutaciones o adquisición de PBPs con baja afinidad por betalactámicos.</p>
+                        <p><strong>Ejemplos clásicos:</strong></p>
+                        <ul>
+                            <li><strong>SAMR:</strong> PBP2a (gen mecA) - baja afinidad por todos los betalactámicos</li>
+                            <li><strong>S. pneumoniae resistente:</strong> Mutaciones en PBP1a, 2b, 2x</li>
+                            <li><strong>Enterococcus:</strong> PBP5 alterado</li>
+                        </ul>
+                    </div>
+
+                    <div class="antibiotic-list">
+                        <h4>Antibióticos que Actúan en Pared:</h4>
+                        <ul>
+                            <li>Penicilinas (todas)</li>
+                            <li>Cefalosporinas (1G-5G)</li>
+                            <li>Carbapenems</li>
+                            <li>Monobactams (aztreonam)</li>
+                            <li>Glicopéptidos (vancomicina, teicoplanina)</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-box">
+                        <strong>Estrategias Clínicas:</strong>
+                        <ul>
+                            <li>Usar inhibidores de betalactamasas (clavulánico, tazobactam, avibactam)</li>
+                            <li>Para SAMR: usar vancomicina, daptomicina, linezolid, ceftarolina</li>
+                            <li>Para BLEEs: carbapenems o cefepime</li>
+                            <li>Para KPC: ceftazidima-avibactam, meropenem-vaborbactam</li>
+                        </ul>
+                    </div>
+                `
+            },
+
+            membrane: {
+                title: "MEMBRANA CITOPLASMÁTICA",
+                content: `
+                    <h3>Estructura</h3>
+                    <p>Bicapa lipídica con proteínas embebidas. Regula entrada/salida de sustancias y contiene enzimas respiratorias.</p>
+
+                    <h3>Blancos Antibióticos</h3>
+                    
+                    <div class="mechanism-card">
+                        <h4>Antibióticos que Alteran la Membrana:</h4>
+                        <ul>
+                            <li><strong>Polimixinas (Colistina):</strong> Se unen a LPS en Gram (-), desorganizan membrana</li>
+                            <li><strong>Daptomicina:</strong> Se inserta en membrana + despolarización (Ca²⁺ dependiente)</li>
+                        </ul>
+                    </div>
+
+                    <h3>Mecanismos de Resistencia</h3>
+                    
+                    <div class="mechanism-card">
+                        <h4>1. Modificación del LPS (Polimixinas)</h4>
+                        <p><strong>Mecanismo:</strong> Adición de grupos que reducen carga negativa del LPS</p>
+                        <ul>
+                            <li><strong>Genes mcr-1 a mcr-10:</strong> Modifican lípido A con fosfoetanolamina</li>
+                            <li><strong>Resultado:</strong> Colistina no puede unirse al LPS</li>
+                        </ul>
+                    </div>
+
+                    <div class="mechanism-card">
+                        <h4>2. Cambios en Composición de Membrana (Daptomicina)</h4>
+                        <p><strong>Mecanismo:</strong> Cambios en la carga de superficie de la membrana</p>
+                        <ul>
+                            <li>Mutaciones en mprF (lisil-fosfatidilglicerol sintasa)</li>
+                            <li>Aumento de carga positiva → repulsión de daptomicina</li>
+                            <li>Engrosamiento de pared celular</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-box">
+                        <strong>Alerta Clínica:</strong>
+                        <p>La resistencia a colistina (mcr-1) es transferible por plásmidos, lo que facilita su diseminación entre bacterias Gram negativas. Es especialmente preocupante en bacterias ya MDR/XDR.</p>
+                    </div>
+
+                    <div class="antibiotic-list">
+                        <h4>Antibióticos que Actúan en Membrana:</h4>
+                        <ul>
+                            <li>Colistina (Polimixina E)</li>
+                            <li>Polimixina B</li>
+                            <li>Daptomicina</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-box">
+                        <strong>Consideraciones Clínicas:</strong>
+                        <ul>
+                            <li>Colistina: nefrotoxicidad, usar solo en MDR/XDR</li>
+                            <li>Daptomicina: NO usar en neumonía (inactivada por surfactante)</li>
+                            <li>Monitorizar función renal con ambos</li>
+                        </ul>
+                    </div>
+                `
+            },
+
+            dna: {
+                title: "DNA Y PLÁSMIDOS",
+                content: `
+                    <h3>Estructura</h3>
+                    <ul>
+                        <li><strong>DNA cromosómico:</strong> Circular, ~4 millones pares de bases</li>
+                        <li><strong>Plásmidos:</strong> DNA extracromosómico circular, auto-replicativo</li>
+                    </ul>
+
+                    <h3>Blancos de Antibióticos</h3>
+                    
+                    <div class="mechanism-card">
+                        <h4>Antibióticos que Afectan DNA:</h4>
+                        <ul>
+                            <li><strong>Fluoroquinolonas:</strong> Inhiben DNA girasa y topoisomerasa IV</li>
+                            <li><strong>Metronidazol:</strong> Daño oxidativo del DNA</li>
+                            <li><strong>Rifampicina:</strong> Inhibe RNA polimerasa</li>
+                        </ul>
+                    </div>
+
+                    <h3>Mecanismos de Resistencia</h3>
+                    
+                    <div class="mechanism-card">
+                        <h4>1. Mutaciones Cromosómicas</h4>
+                        <p><strong>Fluoroquinolonas - QRDR (Quinolone Resistance Determining Region):</strong></p>
+                        <ul>
+                            <li>Mutaciones en gyrA/gyrB (DNA girasa)</li>
+                            <li>Mutaciones en parC/parE (topoisomerasa IV)</li>
+                            <li>Una mutación: resistencia a ácido nalidíxico</li>
+                            <li>Múltiples mutaciones: resistencia a fluoroquinolonas modernas</li>
+                        </ul>
+                        <p><strong>Rifampicina:</strong></p>
+                        <ul>
+                            <li>Mutaciones en rpoB (RNA polimerasa β)</li>
+                            <li>Resistencia cruzada entre rifampicinas</li>
+                        </ul>
+                    </div>
+
+                    <div class="mechanism-card">
+                        <h4>2. Genes de Resistencia en Plásmidos</h4>
+                        <p><strong>Ventaja evolutiva:</strong> Transferencia horizontal entre bacterias</p>
+                        <p><strong>Mecanismos de transferencia:</strong></p>
+                        <ul>
+                            <li><strong>Conjugación:</strong> Contacto directo (pili sexual)</li>
+                            <li><strong>Transducción:</strong> Mediada por fagos</li>
+                            <li><strong>Transformación:</strong> Captación de DNA libre</li>
+                        </ul>
+                        <p><strong>Genes frecuentes en plásmidos:</strong></p>
+                        <ul>
+                            <li>Betalactamasas (BLEEs, KPC, NDM, OXA-48)</li>
+                            <li>Enzimas modificadoras de aminoglucósidos</li>
+                            <li>Genes qnr (protección de girasa contra fluoroquinolonas)</li>
+                            <li>Genes mcr (resistencia a colistina)</li>
+                            <li>Metilasas de rRNA 16S (resistencia a aminoglucósidos)</li>
+                        </ul>
+                    </div>
+
+                    <div class="mechanism-card">
+                        <h4>3. Protección del DNA</h4>
+                        <p><strong>Genes qnr (plasmídicos):</strong></p>
+                        <ul>
+                            <li>Proteínas Qnr protegen DNA girasa y topoisomerasa</li>
+                            <li>Evitan unión de fluoroquinolonas</li>
+                            <li>Resistencia de bajo nivel pero facilita mutaciones adicionales</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-box">
+                        <strong>Alerta Epidemiológica:</strong>
+                        <p>Los plásmidos pueden contener múltiples genes de resistencia simultáneamente (ej. un plásmido con KPC + aminoglucósido-resistencia + fluoroquinolona-resistencia), generando fenotipos MDR/XDR.</p>
+                    </div>
+
+                    <div class="antibiotic-list">
+                        <h4>Antibióticos que Afectan Síntesis/Función de DNA:</h4>
+                        <ul>
+                            <li>Ciprofloxacino, Levofloxacino, Moxifloxacino</li>
+                            <li>Metronidazol</li>
+                            <li>Rifampicina</li>
+                            <li>Quinolonas antiguas (ácido nalidíxico)</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-box">
+                        <strong>Implicaciones Clínicas:</strong>
+                        <ul>
+                            <li>Evitar monoterapia con fluoroquinolonas en infecciones graves (rápida selección de resistencia)</li>
+                            <li>Siempre usar rifampicina en combinación (ej. TB, osteomielitis)</li>
+                            <li>Considerar epidemiología local de resistencia plasmídica (KPC, NDM prevalentes en tu región)</li>
+                        </ul>
+                    </div>
+                `
+            },
+
+            ribosome: {
+                title: "RIBOSOMAS",
+                content: `
+                    <h3>Estructura</h3>
+                    <p>Ribosoma bacteriano 70S compuesto por:</p>
+                    <ul>
+                        <li><strong>Subunidad 30S:</strong> RNA 16S + proteínas</li>
+                        <li><strong>Subunidad 50S:</strong> RNA 23S + 5S + proteínas</li>
+                    </ul>
+                    <p><em>Diferencia clave con eucariotas (80S) permite selectividad antibiótica</em></p>
+
+                    <h3>Blancos de Múltiples Antibióticos</h3>
+                    
+                    <table class="comparison-table">
+                        <tr>
+                            <th>Subunidad</th>
+                            <th>Antibiótico</th>
+                            <th>Mecanismo Específico</th>
+                        </tr>
+                        <tr>
+                            <td><strong>30S</strong></td>
+                            <td>Aminoglucósidos</td>
+                            <td>Se unen a sitio A, errores de lectura</td>
+                        </tr>
+                        <tr>
+                            <td><strong>30S</strong></td>
+                            <td>Tetraciclinas</td>
+                            <td>Bloquean sitio A, impiden entrada aminoacil-tRNA</td>
+                        </tr>
+                        <tr>
+                            <td><strong>50S</strong></td>
+                            <td>Macrólidos</td>
+                            <td>Bloquean túnel de salida del péptido</td>
+                        </tr>
+                        <tr>
+                            <td><strong>50S</strong></td>
+                            <td>Lincosamidas</td>
+                            <td>Inhiben formación de enlace peptídico</td>
+                        </tr>
+                        <tr>
+                            <td><strong>50S</strong></td>
+                            <td>Oxazolidinonas</td>
+                            <td>Impiden formación del complejo de iniciación</td>
+                        </tr>
+                    </table>
+
+                    <h3>Mecanismos de Resistencia</h3>
+                    
+                    <div class="mechanism-card">
+                        <h4>1. Modificación del Sitio de Unión (Mutaciones rRNA)</h4>
+                        <p><strong>23S rRNA (subunidad 50S):</strong></p>
+                        <ul>
+                            <li><strong>Mutaciones puntuales:</strong> Resistencia de alto nivel a macrólidos</li>
+                            <li><strong>Metilación (gen erm):</strong> Resistencia MLSb (Macrólidos-Lincosamidas-Estreptograminas B)</li>
+                            <li><strong>Mutación G2576T:</strong> Resistencia a linezolid (gen cfr más preocupante)</li>
+                        </ul>
+                        <p><strong>16S rRNA (subunidad 30S):</strong></p>
+                        <ul>
+                            <li><strong>Metilasas 16S rRNA:</strong> Resistencia de alto nivel a TODOS los aminoglucósidos</li>
+                            <li>Genes armA, rmtA-G en plásmidos</li>
+                            <li>Problema emergente en enterobacterias MDR</li>
+                        </ul>
+                    </div>
+
+                    <div class="mechanism-card">
+                        <h4>2. Enzimas Modificadoras de Antibióticos</h4>
+                        <p><strong>Aminoglucósidos - 3 tipos de enzimas:</strong></p>
+                        <ul>
+                            <li><strong>AAC (Acetiltransferasas):</strong> Acetilan grupos amino</li>
+                            <li><strong>APH (Fosfotransferasas):</strong> Fosforilan grupos hidroxilo</li>
+                            <li><strong>ANT (Nucleotidiltransferasas):</strong> Adenilan grupos hidroxilo</li>
+                        </ul>
+                        <p><em>Resultado: Aminoglucósido modificado no se une al ribosoma</em></p>
+                    </div>
+
+                    <div class="mechanism-card">
+                        <h4>3. Proteínas de Protección Ribosomal</h4>
+                        <p><strong>Tetraciclinas:</strong></p>
+                        <ul>
+                            <li><strong>Genes tet (M, O, W, etc.):</strong> Proteínas que desplazan tetraciclina del ribosoma</li>
+                            <li>Mecanismo similar a factores de elongación</li>
+                            <li>Resistencia cruzada entre tetraciclinas</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-box">
+                        <strong>Test de Laboratorio - Resistencia Inducible MLSb:</strong>
+                        <p><strong>D-test:</strong> Disco de eritromicina + disco de clindamicina</p>
+                        <ul>
+                            <li>Zona de inhibición en "D" → erm inducible</li>
+                            <li><strong>Implicación:</strong> Sensible in vitro a clindamicina pero falla terapéutica</li>
+                            <li><strong>Decisión:</strong> NO usar clindamicina si D-test positivo</li>
+                        </ul>
+                    </div>
+
+                    <div class="antibiotic-list">
+                        <h4>Antibióticos que Actúan en Ribosomas:</h4>
+                        <ul>
+                            <li><strong>30S:</strong> Aminoglucósidos, Tetraciclinas, Tigeciclina</li>
+                            <li><strong>50S:</strong> Macrólidos, Clindamicina, Linezolid, Cloranfenicol</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-box">
+                        <strong>Estrategias Clínicas:</strong>
+                        <ul>
+                            <li><strong>Aminoglucósidos:</strong> Usar amikacina en resistencia a gentamicina (menos afectada por AAC)</li>
+                            <li><strong>Tetraciclinas:</strong> Tigeciclina no afectada por bombas tet(A/B)</li>
+                            <li><strong>Macrólidos:</strong> Telitromicina menos afectada por erm</li>
+                            <li><strong>Oxazolidinonas:</strong> Tedizolid alternativa si resistencia a linezolid</li>
+                        </ul>
+                    </div>
+                `
+            },
+
+            efflux: {
+                title: "BOMBAS DE EFLUJO",
+                content: `
+                    <h3>Estructura y Función</h3>
+                    <p>Sistemas de transporte transmembrana que expulsan activamente antibióticos fuera de la célula.</p>
+
+                    <h3>Tipos de Bombas de Eflujo</h3>
+                    
+                    <div class="mechanism-card">
+                        <h4>1. Familia MFS (Major Facilitator Superfamily)</h4>
+                        <ul>
+                            <li><strong>Tet(A), Tet(B):</strong> Tetraciclinas</li>
+                            <li><strong>QepA:</strong> Fluoroquinolonas</li>
+                            <li><strong>Nor(A):</strong> Fluoroquinolonas (S. aureus)</li>
+                        </ul>
+                        <p><em>Energía: Gradiente de protones</em></p>
+                    </div>
+
+                    <div class="mechanism-card">
+                        <h4>2. Familia RND (Resistance-Nodulation-Division)</h4>
+                        <p><strong>Principalmente en Gram negativos - MULTIRESISTENCIA</strong></p>
+                        <ul>
+                            <li><strong>AcrAB-TolC (E. coli):</strong> Betalactámicos, fluoroquinolonas, tetraciclinas, macrólidos, cloranfenicol</li>
+                            <li><strong>MexAB-OprM (P. aeruginosa):</strong> Similar espectro, incluye carbapenems</li>
+                            <li><strong>MexXY-OprM (P. aeruginosa):</strong> Aminoglucósidos, fluoroquinolonas</li>
+                        </ul>
+                        <p><em>Energía: Gradiente de protones, sistema tripartito</em></p>
+                    </div>
+
+                    <div class="mechanism-card">
+                        <h4>3. Familia ABC (ATP-Binding Cassette)</h4>
+                        <ul>
+                            <li><strong>Msr(A):</strong> Macrólidos (S. aureus)</li>
+                            <li><strong>VgaA:</strong> Lincosamidas, estreptograminas A</li>
+                        </ul>
+                        <p><em>Energía: Hidrólisis de ATP</em></p>
+                    </div>
+
+                    <h3>Mecanismos de Resistencia</h3>
+                    
+                    <div class="mechanism-card">
+                        <h4>1. Sobreexpresión de Bombas</h4>
+                        <p><strong>Causas:</strong></p>
+                        <ul>
+                            <li>Mutaciones en genes reguladores</li>
+                            <li>Presión selectiva por uso antibiótico</li>
+                        </ul>
+                        <p><strong>Ejemplo clínico:</strong></p>
+                        <p>Pseudomonas aeruginosa tratada con ciprofloxacino → sobreexpresión MexAB-OprM → resistencia a múltiples antibióticos (no solo quinolonas)</p>
+                    </div>
+
+                    <div class="mechanism-card">
+                        <h4>2. Resistencia Multidrogas (MDR)</h4>
+                        <p>Una sola bomba puede expulsar múltiples clases de antibióticos simultáneamente</p>
+                        <p><strong>Consecuencia:</strong> Fenotipos MDR sin adquisición de múltiples genes</p>
+                    </div>
+
+                    <div class="example-box">
+                        <strong>Problema Clínico:</strong>
+                        <p><strong>P. aeruginosa con sobreexpresión de MexAB-OprM:</strong></p>
+                        <ul>
+                            <li>Resistente a: Cefepime, piperacilina-tazobactam, ciprofloxacino, meropenem</li>
+                            <li>Susceptible a: Ceftazidima (sustrato pobre), amikacina (MexXY)</li>
+                            <li>Fenotipo: "Paradójicamente" sensible a ceftazidima pero resistente a cefepime</li>
+                        </ul>
+                    </div>
+
+                    <table class="comparison-table">
+                        <tr>
+                            <th>Bomba</th>
+                            <th>Organismo</th>
+                            <th>Antibióticos Afectados</th>
+                        </tr>
+                        <tr>
+                            <td>AcrAB-TolC</td>
+                            <td>E. coli, Salmonella</td>
+                            <td>Fluoroquinolonas, tetraciclinas, cloranfenicol, betalactámicos</td>
+                        </tr>
+                        <tr>
+                            <td>MexAB-OprM</td>
+                            <td>P. aeruginosa</td>
+                            <td>Fluoroquinolonas, betalactámicos (excepto ceftazidima), cloranfenicol</td>
+                        </tr>
+                        <tr>
+                            <td>MexXY-OprM</td>
+                            <td>P. aeruginosa</td>
+                            <td>Aminoglucósidos, fluoroquinolonas</td>
+                        </tr>
+                        <tr>
+                            <td>Tet(A/B)</td>
+                            <td>Múltiples Gram (-)</td>
+                            <td>Tetraciclinas (NO tigeciclina)</td>
+                        </tr>
+                    </table>
+
+                    <div class="antibiotic-list">
+                        <h4>Antibióticos MÁS Afectados por Eflujo:</h4>
+                        <ul>
+                            <li>Fluoroquinolonas</li>
+                            <li>Tetraciclinas (excepto tigeciclina)</li>
+                            <li>Macrólidos</li>
+                            <li>Cloranfenicol</li>
+                            <li>Algunos betalactámicos</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-box">
+                        <strong>Estrategias Clínicas:</strong>
+                        <ul>
+                            <li><strong>Evitar monoterapia:</strong> La presión selectiva induce bombas</li>
+                            <li><strong>Usar combinaciones:</strong> Reducir presión sobre una sola bomba</li>
+                            <li><strong>Considerar tigeciclina:</strong> No afectada por bombas Tet clásicas</li>
+                            <li><strong>P. aeruginosa:</strong> Considerar ceftazidima si sobreexpresión MexAB</li>
+                        </ul>
+                    </div>
+                `
+            },
+
+            porin: {
+                title: "PORINAS",
+                content: `
+                    <h3>Estructura y Función</h3>
+                    <p><strong>Solo en Gram negativos</strong> - Canales proteicos en membrana externa que permiten paso de nutrientes y moléculas hidrofílicas pequeñas.</p>
+
+                    <h3>Tipos Principales de Porinas</h3>
+                    
+                    <div class="mechanism-card">
+                        <h4>Enterobacterias (E. coli, Klebsiella, etc.)</h4>
+                        <ul>
+                            <li><strong>OmpF:</strong> Porina grande, no selectiva - permite paso de betalactámicos, fluoroquinolonas</li>
+                            <li><strong>OmpC:</strong> Porina más pequeña, más selectiva - menor permeabilidad que OmpF</li>
+                            <li><strong>OmpK35/OmpK36 (Klebsiella):</strong> Equivalentes a OmpF/OmpC</li>
+                        </ul>
+                    </div>
+
+                    <div class="mechanism-card">
+                        <h4>Pseudomonas aeruginosa</h4>
+                        <ul>
+                            <li><strong>OprD:</strong> Porina específica para carbapenems
+                                <ul>
+                                    <li>Principal vía de entrada de imipenem y meropenem</li>
+                                    <li>También aminoácidos básicos</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <h3>Mecanismos de Resistencia</h3>
+                    
+                    <div class="mechanism-card">
+                        <h4>1. Pérdida o Disminución de Porinas</h4>
+                        <p><strong>Mecanismo:</strong></p>
+                        <ul>
+                            <li>Mutaciones que inactivan genes de porinas</li>
+                            <li>Disminución de expresión</li>
+                            <li>Deleción completa del gen</li>
+                        </ul>
+                        <p><strong>Resultado:</strong> Antibiótico no puede entrar a la bacteria</p>
+                    </div>
+
+                    <div class="example-box">
+                        <strong>1. Klebsiella pneumoniae BLEE + Pérdida OmpK35/OmpK36:</strong>
+                        <p><strong>Fenotipo:</strong></p>
+                        <ul>
+                            <li>BLEE (resiste cefalosporinas 3G)</li>
+                            <li>Pérdida de porinas → ertapenem resistente</li>
+                            <li>Meropenem/imipenem pueden mantener actividad (dosis altas)</li>
+                        </ul>
+                        <p><strong>Mecanismo combinado:</strong> BLEE + alteración porinas = resistencia a carbapenems SIN carbapenemasas</p>
+                    </div>
+
+                    <div class="example-box">
+                        <strong>2. Pseudomonas aeruginosa - Pérdida OprD:</strong>
+                        <p><strong>Fenotipo resultante:</strong></p>
+                        <ul>
+                            <li>Imipenem resistente (ALTA dependencia de OprD)</li>
+                            <li>Meropenem resistente (ALTA dependencia de OprD)</li>
+                            <li><strong>PERO:</strong> Ceftazidima, cefepime, aztreonam - SENSIBLES (entran por otras porinas)</li>
+                        </ul>
+                    </div>
+
+                    <h3>Impacto por Antibiótico</h3>
+                    
+                    <table class="comparison-table">
+                        <tr>
+                            <th>Antibiótico</th>
+                            <th>Dependencia de Porinas</th>
+                            <th>Impacto de Pérdida</th>
+                        </tr>
+                        <tr>
+                            <td>Ertapenem</td>
+                            <td>MUY ALTA</td>
+                            <td>Resistencia completa</td>
+                        </tr>
+                        <tr>
+                            <td>Imipenem (Pseudomonas)</td>
+                            <td>MUY ALTA (OprD)</td>
+                            <td>Resistencia completa</td>
+                        </tr>
+                        <tr>
+                            <td>Cefepime</td>
+                            <td>MODERADA</td>
+                            <td>Aumento de MIC</td>
+                        </tr>
+                        <tr>
+                            <td>Ceftazidima</td>
+                            <td>MODERADA</td>
+                            <td>Aumento de MIC</td>
+                        </tr>
+                        <tr>
+                            <td>Fluoroquinolonas</td>
+                            <td>BAJA</td>
+                            <td>Mínimo (difusión pasiva)</td>
+                        </tr>
+                    </table>
+
+                    <div class="mechanism-card">
+                        <h4>Combinación Crítica: Porinas + Otros Mecanismos</h4>
+                        <p><strong>Pérdida de porinas + Bombas de eflujo:</strong></p>
+                        <ul>
+                            <li>Entrada reducida + salida aumentada</li>
+                            <li>Sinergismo para resistencia</li>
+                            <li>Frecuente en P. aeruginosa (OprD- + MexAB↑)</li>
+                            <li>Resultado: MDR/XDR</li>
+                        </ul>
+                        <p><strong>Pérdida de porinas + BLEE:</strong></p>
+                        <ul>
+                            <li>Klebsiella OmpK35/36- + CTX-M</li>
+                            <li>Resistencia a ertapenem sin carbapenemasas</li>
+                            <li>Puede simular KPC en screening</li>
+                        </ul>
+                    </div>
+
+                    <div class="antibiotic-list">
+                        <h4>Antibióticos que REQUIEREN Porinas para Entrar:</h4>
+                        <ul>
+                            <li>Carbapenems (especialmente ertapenem, imipenem)</li>
+                            <li>Cefalosporinas (ceftazidima, cefepime)</li>
+                            <li>Aztreonam</li>
+                            <li>Algunos aminoglucósidos</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-box">
+                        <strong>Estrategias Clínicas:</strong>
+                        <ul>
+                            <li><strong>Pseudomonas resistente a carbapenems:</strong> Si solo pérdida OprD → considerar ceftazidima, cefepime, aztreonam</li>
+                            <li><strong>Klebsiella BLEE con ertapenem-R:</strong> Confirmar si hay carbapenemasas; si solo porinas → meropenem dosis altas puede funcionar</li>
+                            <li><strong>Monitoreo:</strong> Vigilar desarrollo de resistencia durante tratamiento prolongado con carbapenems en Pseudomonas</li>
+                        </ul>
+                    </div>
+                `
+            },
+
+            enzymes: {
+                title: "ENZIMAS INACTIVADORAS",
+                content: `
+                    <h3>Localización</h3>
+                    <p>Enzimas producidas en el citoplasma o secretadas al espacio periplásmico (Gram -) que modifican o destruyen antibióticos.</p>
+
+                    <h3>Principales Familias de Enzimas</h3>
+                    
+                    <div class="mechanism-card">
+                        <h4>1. BETALACTAMASAS - La Familia Más Grande</h4>
+                        
+                        <h5>Clase A - Serina-betalactamasas</h5>
+                        <ul>
+                            <li><strong>TEM-1, TEM-2:</strong> Penicilinasas clásicas (ampicilina, amoxicilina)</li>
+                            <li><strong>BLEEs (Extended Spectrum):</strong>
+                                <ul>
+                                    <li><strong>CTX-M (15+ variantes):</strong> LA MÁS IMPORTANTE GLOBALMENTE</li>
+                                    <li>CTX-M-15: pandemia mundial</li>
+                                    <li>Asociadas a E. coli productor (E. coli ST131)</li>
+                                </ul>
+                            </li>
+                            <li><strong>Carbapenemasas Clase A:</strong>
+                                <ul>
+                                    <li><strong>KPC (1-3 y más):</strong> Klebsiella Pneumoniae Carbapenemase</li>
+                                    <li>Hidrolizan TODOS los betalactámicos incluidos carbapenems</li>
+                                    <li>Inhibidas por avibactam, vaborbactam</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <h5>Clase B - Metalo-betalactamasas (MBL)</h5>
+                        <ul>
+                            <li><strong>Requieren Zinc (Zn²⁺) como cofactor</strong></li>
+                            <li><strong>NDM (New Delhi Metallo):</strong>
+                                <ul>
+                                    <li>Hidrolizan todos los betalactámicos EXCEPTO aztreonam</li>
+                                    <li>NO inhibidas por inhibidores clásicos (clavulánico, tazobactam, avibactam)</li>
+                                </ul>
+                            </li>
+                            <li><strong>VIM:</strong> Frecuente en P. aeruginosa en Europa</li>
+                            <li><strong>IMP:</strong> Primera MBL descrita, frecuente en Asia-Pacífico</li>
+                        </ul>
+
+                        <h5>Clase C - Cefalosporinasas (AmpC)</h5>
+                        <ul>
+                            <li><strong>AmpC cromosómico:</strong> Natural en Enterobacter, Citrobacter, Serratia, Morganella</li>
+                            <li>Inducible por betalactámicos</li>
+                            <li>Hidrolizan cefalosporinas 1G, 2G, 3G (ceftriaxona, cefotaxima)</li>
+                            <li>NO hidrolizan cefepime (cefalosporina 4G)</li>
+                        </ul>
+
+                        <h5>Clase D - Oxacilinasas</h5>
+                        <ul>
+                            <li><strong>OXA-48 y variantes:</strong> Carbapenemasas de hidrólisis lenta</li>
+                            <li>Pueden pasar desapercibidas (MICs intermedias)</li>
+                            <li>Difíciles de detectar fenotípicamente</li>
+                        </ul>
+                    </div>
+
+                    <div class="mechanism-card">
+                        <h4>2. ENZIMAS MODIFICADORAS DE AMINOGLUCÓSIDOS</h4>
+                        
+                        <ul>
+                            <li><strong>AAC - Acetiltransferasas:</strong> Acetilan grupos amino
+                                <ul>
+                                    <li>AAC(6'): Resistencia a gentamicina, tobramicina (NO amikacina)</li>
+                                </ul>
+                            </li>
+                            <li><strong>APH - Fosfotransferasas:</strong> Fosforilan grupos hidroxilo
+                                <ul>
+                                    <li>Resistencia a kanamicina, neomicina</li>
+                                </ul>
+                            </li>
+                            <li><strong>ANT - Nucleotidiltransferasas:</strong> Adenilan grupos hidroxilo
+                                <ul>
+                                    <li>Resistencia a gentamicina, tobramicina, amikacina</li>
+                                </ul>
+                            </li>
+                        </ul>
+
+                        <div class="example-box">
+                            <strong>¿Por qué amikacina suele mantener actividad?</strong>
+                            <p>Amikacina tiene modificaciones que la hacen mal sustrato para la mayoría de enzimas (especialmente AAC(6')). Por eso es "agente de rescate" en resistencia a gentamicina.</p>
+                        </div>
+                    </div>
+
+                    <h3>Tabla Comparativa de Betalactamasas</h3>
+                    
+                    <table class="comparison-table">
+                        <tr>
+                            <th>Enzima</th>
+                            <th>Clase</th>
+                            <th>Hidrolizan</th>
+                            <th>NO Hidrolizan</th>
+                            <th>Inhibidores</th>
+                        </tr>
+                        <tr>
+                            <td>TEM-1/SHV-1</td>
+                            <td>A</td>
+                            <td>Penicilinas</td>
+                            <td>Cefalosporinas 3G, carbapenems</td>
+                            <td>Clavulánico, tazobactam</td>
+                        </tr>
+                        <tr>
+                            <td>BLEEs (CTX-M)</td>
+                            <td>A</td>
+                            <td>Penicilinas + Cef 3G/4G</td>
+                            <td>Carbapenems</td>
+                            <td>Clavulánico, tazobactam</td>
+                        </tr>
+                        <tr>
+                            <td>KPC</td>
+                            <td>A</td>
+                            <td>TODOS los betalactámicos</td>
+                            <td>Ninguno confiable</td>
+                            <td>Avibactam, vaborbactam</td>
+                        </tr>
+                        <tr>
+                            <td>NDM, VIM, IMP</td>
+                            <td>B</td>
+                            <td>TODOS excepto aztreonam</td>
+                            <td>Aztreonam</td>
+                            <td>Ninguno disponible*</td>
+                        </tr>
+                        <tr>
+                            <td>AmpC</td>
+                            <td>C</td>
+                            <td>Penicilinas + Cef 1G/2G/3G</td>
+                            <td>Cefepime, carbapenems</td>
+                            <td>Avibactam</td>
+                        </tr>
+                        <tr>
+                            <td>OXA-48</td>
+                            <td>D</td>
+                            <td>Penicilinas + carbapenems (débil)</td>
+                            <td>Cefalosporinas (mayormente)</td>
+                            <td>Avibactam (parcial)</td>
+                        </tr>
+                    </table>
+                    <p style="font-size: 0.9em; margin-top: 10px;">*Cefiderocol es activo contra MBL por mecanismo de captación tipo "caballo de Troya"</p>
+
+                    <h3>Estrategias Clínicas según Enzima</h3>
+
+                    <div class="example-box">
+                        <strong>Algoritmo de Decisión:</strong>
+                        
+                        <p><strong>1. Si sospecha BLEE (E. coli, Klebsiella):</strong></p>
+                        <ul>
+                            <li><strong>Primera línea:</strong> Carbapenems (ertapenem, meropenem)</li>
+                            <li><strong>Alternativas:</strong> Piperacilina-tazobactam, cefepime</li>
+                        </ul>
+
+                        <p><strong>2. Si sospecha AmpC (Enterobacter, Citrobacter):</strong></p>
+                        <ul>
+                            <li><strong>Primera línea:</strong> Carbapenems o cefepime</li>
+                            <li><strong>NO usar:</strong> Ceftriaxona, cefotaxima (riesgo de inducción)</li>
+                        </ul>
+
+                        <p><strong>3. Si sospecha KPC:</strong></p>
+                        <ul>
+                            <li><strong>Primera línea:</strong> Ceftazidima-avibactam o meropenem-vaborbactam</li>
+                            <li><strong>Alternativas:</strong> Combinaciones de carbapenems dosis altas</li>
+                        </ul>
+
+                        <p><strong>4. Si sospecha NDM u otra MBL:</strong></p>
+                        <ul>
+                            <li>Cefiderocol</li>
+                            <li>Aztreonam + ceftazidima-avibactam (combinación sinérgica)</li>
+                            <li>Colistina (último recurso)</li>
+                        </ul>
+                    </div>
+
+                    <div class="example-box">
+                        <strong>Trampa Clínica - El Fenómeno de Inducción (AmpC):</strong>
+                        <p><strong>Escenario:</strong> Paciente con Enterobacter cloacae, bacteriemia</p>
+                        <ul>
+                            <li>Antibiograma inicial: Sensible a ceftriaxona</li>
+                            <li>Tratamiento con ceftriaxona</li>
+                            <li>Días 3-5: Fiebre persistente, hemocultivos positivos</li>
+                            <li>Nuevo antibiograma: Resistente a ceftriaxona</li>
+                        </ul>
+                        <p><strong>¿Qué pasó?</strong> Inducción de AmpC cromosómico por ceftriaxona</p>
+                        <p><strong>Lección:</strong> En especies con AmpC cromosómico SIEMPRE usar carbapenems o cefepime, incluso si antibiograma inicial muestra sensibilidad a ceftriaxona</p>
+                    </div>
+                `
+            }
+        };
+
+        function showInfo(structure) {
+            const panel = document.getElementById('infoPanel');
+            const content = document.getElementById('infoContent');
+            
+            content.innerHTML = `
+                <h2>${structureInfo[structure].title}</h2>
+                ${structureInfo[structure].content}
+            `;
+            
+            panel.classList.add('active');
+        }
+
+        function closePanel() {
+            document.getElementById('infoPanel').classList.remove('active');
+        }
+
+        // Cerrar panel al presionar ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closePanel();
+            }
+        });
+    </script>
+</body>
+</html>
